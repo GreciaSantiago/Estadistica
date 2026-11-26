@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Probabilidad y Estadística</title>
+<link rel="icon" type="image/png" href="/static/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+{% raw %}<style>
+:root{--ink:#3d2763;--mut:#8a78a8;--gl:color-mix(in srgb,var(--ac) 22%,#fff);--field:color-mix(in srgb,var(--ac) 7%,#fff);--lad:#a78bfa;--ac:#8b5cf6}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:"DM Sans",system-ui,sans-serif;color:var(--ink);background:radial-gradient(800px 500px at 0 0,#efe6ff,transparent),radial-gradient(700px 500px at 100% 100%,#ffe3f1,transparent),#fff;overflow-x:hidden}
+.hs span{position:fixed;bottom:-40px;width:24px;height:24px;background:var(--ac);opacity:.2;clip-path:path('M12 21s-8-5.4-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.6-8 11-8 11z');animation:hr linear infinite;pointer-events:none;transition:background .6s}
+@keyframes hr{to{transform:translateY(-115vh) rotate(25deg)}}
+.app{position:relative;z-index:2;max-width:1120px;margin:0 auto;padding:34px 5vw 80px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:44px;align-items:start}
+.brand{font:800 1.35rem "Bricolage Grotesque",sans-serif;line-height:1.05;margin:0;letter-spacing:-.02em}
+.brand small{display:block;font:700 .72rem "DM Sans",sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--ac);margin-top:10px;transition:color .5s}
+.dots{display:flex;gap:6px;margin-top:10px}.dots i{width:9px;height:9px;border-radius:50%;animation:bn 2.4s ease-in-out infinite}
+@keyframes bn{50%{transform:translateY(-5px)}}
+#lad{position:relative;display:flex;flex-direction:column;padding:0 18px;margin-top:26px}
+#lad::before,#lad::after{content:"";position:absolute;top:-12px;bottom:-12px;width:7px;border-radius:9px;background:var(--lad)}
+#lad::before{left:0}#lad::after{right:0}
+.rung{border:0;cursor:pointer;margin:9px 0;padding:13px 16px;border-radius:14px;background:var(--lad);color:#fff;font:700 .76rem "DM Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;text-align:left;box-shadow:0 5px 0 rgba(60,20,120,.16);transition:transform .35s cubic-bezier(.34,1.56,.64,1),background .4s}
+.rung:hover{transform:translateX(5px)}.rung.on{background:var(--ac);transform:translateX(12px) scale(1.04)}
+.mas{margin-top:22px;display:flex;flex-direction:column;gap:6px}.mas span{font:700 .64rem "DM Sans",sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--mut)}
+.mas a{color:var(--ink);text-decoration:none;font-weight:500;padding:6px 12px;border-radius:99px;border:1.5px solid var(--gl);transition:.25s}.mas a:hover{background:var(--ac);color:#fff;border-color:var(--ac)}
+.mod{font:700 .72rem "DM Sans",sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--ac);transition:color .5s}
+h1{font:800 clamp(2.4rem,7vw,4.4rem) "Bricolage Grotesque",sans-serif;letter-spacing:-.04em;line-height:.95;margin:8px 0 12px}
+.sub{color:var(--mut);max-width:56ch;line-height:1.55;margin:0 0 24px}
+.in{animation:up .7s cubic-bezier(.2,.7,.2,1) backwards}@keyframes up{from{opacity:0;transform:translateY(22px)}}
+.mp{display:none}.mp.on{display:block}
+.card,.vz,.r,.ot{background:#fff;border:1.5px solid var(--gl);border-radius:34px;box-shadow:0 22px 50px -26px color-mix(in srgb,var(--ac) 55%,transparent)}
+.card{position:relative;padding:26px;border-radius:44px}
+.card::before{content:"";position:absolute;right:-40px;top:-50px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff,color-mix(in srgb,var(--ac) 16%,transparent) 55%,transparent 70%);border:1.5px solid var(--gl);animation:fl 7s ease-in-out infinite;pointer-events:none}
+@keyframes fl{50%{transform:translateY(-12px) translateX(-6px)}}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.lab{display:block;font:700 .66rem "DM Sans",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+input,select,textarea{width:100%;border:2px solid transparent;background:var(--field);color:var(--ink);border-radius:18px;padding:13px 16px;font:500 .98rem "DM Sans",sans-serif;outline:0;transition:border-color .3s,box-shadow .3s}
+textarea{min-height:92px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--ac);box-shadow:0 0 0 5px color-mix(in srgb,var(--ac) 18%,transparent)}
+input[type=range]{padding:0;height:34px;accent-color:var(--ac);background:none}
+.btn{border:0;border-radius:99px;padding:12px 20px;font:700 .72rem "DM Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;color:var(--ink);background:var(--field);box-shadow:0 4px 0 var(--gl);transition:transform .25s cubic-bezier(.34,1.56,.64,1),background .2s,color .2s}
+.btn:hover{transform:translateY(-2px);background:var(--ac);color:#fff}.btn:active{transform:translateY(3px) scale(1.05,.92)}
+.tl{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 10px}
+.sc{overflow-x:auto}.tb{width:100%;border-collapse:collapse;font-size:.92rem}
+.tb th{font:700 .66rem "DM Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);padding:6px;text-align:left}
+.tb td{padding:4px}.tb td input,.tb th input{padding:9px 12px;border-radius:12px;min-width:84px}.tb th input{font-weight:700}
+.tb.ro td,.tb.ro th{padding:10px 12px;border-bottom:1px solid var(--gl)}
+.out{margin-top:18px}.err{color:#c4283f;font-weight:500;margin:10px 4px}
+.cs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.r{padding:16px 18px;border-radius:26px;animation:pop .6s cubic-bezier(.34,1.5,.64,1) backwards;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.r:hover{transform:translateY(-5px) rotate(-1deg)}@keyframes pop{from{transform:scale(.4);opacity:0}}
+.r small{display:block;font:700 .62rem "DM Sans",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin-bottom:4px}
+.r strong{font:800 1.5rem "Bricolage Grotesque",sans-serif;color:var(--ac);transition:color .5s;overflow-wrap:anywhere}
+.ot{margin-top:14px;padding:18px 22px;border-radius:26px;line-height:1.7}
+.ot pre{margin:0;white-space:pre-wrap;font:500 .9rem/1.7 "DM Sans",sans-serif}
+.dec{margin-top:14px;padding:14px 20px;border-radius:99px;font-weight:700;background:var(--ac);color:#fff;display:inline-block;animation:pop .5s backwards}
+.vz{margin-top:14px;padding:12px;border-radius:30px}.gp{width:100%;height:330px}
+@media(max-width:780px){.app{grid-template-columns:1fr;gap:16px}
+#lad{flex-direction:row;overflow-x:auto;padding:4px 2px 14px;margin-top:14px}#lad::before,#lad::after{display:none}
+.rung{flex:none;margin:0 8px 0 0;border-radius:99px}.rung.on{transform:translateY(-3px)}.rung:hover{transform:none}.card{padding:20px;border-radius:34px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
+</style>{% endraw %}
+</head>
+<body>
+<div class="hs" id="hs"></div>
+<div class="app">
+<aside>
+  <p class="brand">Probabilidad<br>&amp; Estadística<small>Grecia Santiago</small></p>
+  <div class="dots" id="dots"></div>
+  <nav id="lad"></nav>
+  <div class="mas"><span>Más herramientas</span>
+    <a href="/clasico">Varianza, esperado y normal</a><a href="/problemas">Problemas</a><a href="/inferencia">Inferencia</a><a href="/anova">ANOVA con pasos</a></div>
+</aside>
+<main>
+  <div id="top" class="in"><span class="mod" id="mod"></span><h1 id="ttl"></h1><p class="sub" id="sub"></p></div>
+
+  <section class="mp" id="p0"><div class="card in"><div class="f">
+    <label>Tipo<select id="n_t"><option value="m">Media</option><option value="p">Proporción</option></select></label>
+    <label><span class="lab">Confianza: <b id="n_cv">95</b>%</span><input id="n_c" type="range" min="80" max="99.9" step=".1" value="95"></label>
+    <label><span class="lab">Error máximo (E)</span><input id="n_e" value="2"></label>
+    <label><span class="lab" id="n_sl">Desviación σ</span><input id="n_s" value="10"></label>
+    <label><span class="lab">Población N (opcional)</span><input id="n_N" placeholder="infinita"></label></div></div>
+    <div class="out" id="o0"></div><div class="vz"><div class="gp" id="g0a"></div></div></section>
+
+  <section class="mp" id="p1"><div class="card in"><div class="f">
+    <label><span class="lab">Prueba</span><select id="t_ty"><option value="una">Una media</option><option value="dos">Dos medias independientes</option><option value="par">Datos pareados</option></select></label>
+    <label><span class="lab">Valor de H₀</span><input id="t_mu" value="0"></label>
+    <label><span class="lab">α</span><input id="t_al" value="0.05"></label>
+    <label><span class="lab">Cola</span><select id="t_co"><option value="bi">Bilateral</option><option value="der">Derecha</option><option value="izq">Izquierda</option></select></label></div>
+    <div class="f" style="margin-top:14px"><label><span class="lab">Datos A (pega de Excel o separa con comas)</span><textarea id="t_a">12.1, 11.4, 13.2, 12.8, 10.9, 12.5, 13.0, 11.8</textarea></label>
+    <label id="t_bw" style="display:none"><span class="lab">Datos B</span><textarea id="t_b">10.2, 11.1, 10.8, 12.0, 9.9, 11.5, 10.7, 11.0</textarea></label></div></div>
+    <div class="out" id="o1"></div><div class="vz"><div class="gp" id="g1a"></div></div></section>
+
+  <section class="mp" id="p2"><div class="card in"><div class="f"><label><span class="lab">α</span><input id="a_al" value="0.05"></label></div>
+    <div id="gridA"></div></div><div class="out" id="o2"></div>
+    <div class="vz"><div class="gp" id="g2a"></div></div><div class="vz"><div class="gp" id="g2b"></div></div></section>
+
+  <section class="mp" id="p3"><div class="card in"><div class="f"><label><span class="lab">Predecir ŷ cuando x =</span><input id="r_x" value="9"></label></div>
+    <div id="gridR"></div></div><div class="out" id="o3"></div>
+    <div class="vz"><div class="gp" id="g3a"></div></div><div class="vz"><div class="gp" id="g3b"></div></div></section>
+
+  <section class="mp" id="p4"><div class="card in"><div id="gridM"></div></div><div class="out" id="o4"></div>
+    <div class="vz"><div class="gp" id="g4a"></div></div><div class="vz"><div class="gp" id="g4b"></div></div></section>
+</main>
+</div>
+<script src="{{ url_for('static', filename='jstat.min.js') }}"></script>
+<script src="{{ url_for('static', filename='plotly-basic.min.js') }}"></script>
+{% raw %}<script>
+const $=s=>document.querySelector(s),T=jStat.studentt,FD=jStat.centralF;
+const N=id=>parseFloat(String($('#'+id).value).replace(',','.'));
+const num=v=>parseFloat(String(v).replace(',','.'));
+const L=s=>String(s).split(/[\s,;]+/).filter(Boolean).map(num).filter(isFinite);
+const f=(x,d=4)=>isFinite(x)?String(+x.toFixed(d)):'—';
+const pv=p=>p<1e-4?'< 0.0001':p.toFixed(4);
+const mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
+const vr=a=>{const m=mean(a);return a.reduce((s,x)=>s+(x-m)**2,0)/(a.length-1)};
+const AC=()=>getComputedStyle(document.documentElement).getPropertyValue('--ac').trim();
+const cards=a=>'<div class="cs">'+a.map((r,i)=>`<div class="r" style="animation-delay:${i*.07}s"><small>${r[0]}</small><strong>${r[1]}</strong></div>`).join('')+'</div>';
+const msg=(i,t)=>{$('#o'+i).innerHTML=`<p class="err">${t}</p>`};
+const lay=(t,x,y,e)=>Object.assign({title:{text:t,font:{size:14}},margin:{l:54,r:16,t:42,b:46},paper_bgcolor:'rgba(0,0,0,0)',plot_bgcolor:'rgba(0,0,0,0)',font:{family:'DM Sans',color:'#3d2763'},xaxis:{title:x,gridcolor:'#ece3fb',zeroline:false},yaxis:{title:y,gridcolor:'#ece3fb',zeroline:false},showlegend:false,hovermode:'closest'},e||{});
+const plot=(id,tr,t,x,y,e)=>Plotly.react(id,tr,lay(t,x,y,e),{responsive:true,displaylogo:false,scrollZoom:true});
+const rgba=(a)=>{const h=AC();return `rgba(${parseInt(h.slice(1,3),16)},${parseInt(h.slice(3,5),16)},${parseInt(h.slice(5,7),16)},${a})`};
+const seg=(a,b,pdf)=>{const x=[];for(let i=0;i<=60;i++)x.push(a+(b-a)*i/60);return{x,y:x.map(pdf),fill:'tozeroy',mode:'lines',line:{width:0},fillcolor:rgba(.45),hoverinfo:'skip'}};
+const curve=(a,b,pdf,n=240)=>{const x=[];for(let i=0;i<=n;i++)x.push(a+(b-a)*i/n);return{x,y:x.map(pdf),mode:'lines',line:{color:AC(),width:3},hoverinfo:'x+y'}};
+const vline=(x,y,c)=>({x:[x,x],y:[0,y],mode:'lines',line:{color:c||'#3d2763',width:3},hoverinfo:'x'});
+
+/* ---------- tabla editable (pega desde Excel) ---------- */
+function Grid(host,h,d,o,cb){
+  const g={h,d};
+  const addCol=()=>{g.h.push(o.name(g.h.length));g.d.forEach(r=>r.push(''))};
+  g.draw=()=>{host.innerHTML=`<div class="tl"><button class="btn" data-a="ar">+ fila</button><button class="btn" data-a="dr">− fila</button>${o.cols?'<button class="btn" data-a="ac">+ columna</button><button class="btn" data-a="dc">− columna</button>':''}</div><div class="sc"><table class="tb"><thead><tr>${g.h.map((x,c)=>`<th><input class="hd" data-c="${c}" value="${x}"></th>`).join('')}</tr></thead><tbody>${g.d.map((r,i)=>`<tr>${r.map((v,c)=>`<td><input data-r="${i}" data-c="${c}" value="${v}" inputmode="decimal"></td>`).join('')}</tr>`).join('')}</tbody></table></div>`};
+  host.oninput=e=>{const t=e.target,c=+t.dataset.c;if(t.classList.contains('hd'))g.h[c]=t.value;else g.d[+t.dataset.r][c]=t.value;cb()};
+  host.onclick=e=>{const a=e.target.dataset.a;if(!a)return;
+    if(a=='ar')g.d.push(g.h.map(()=>''));
+    if(a=='dr'&&g.d.length>3)g.d.pop();
+    if(a=='ac'&&g.h.length<8)addCol();
+    if(a=='dc'&&g.h.length>o.min){g.h.pop();g.d.forEach(r=>r.pop())}
+    g.draw();cb()};
+  host.onpaste=e=>{const t=e.target;if(t.dataset.c==null||t.classList.contains('hd'))return;
+    const tx=(e.clipboardData||window.clipboardData).getData('text').trim();if(!/[\t\n]/.test(tx))return;e.preventDefault();
+    const r0=+t.dataset.r,c0=+t.dataset.c;
+    tx.split(/\r?\n/).forEach((ln,i)=>ln.split('\t').forEach((v,j)=>{
+      while(g.d.length<=r0+i)g.d.push(g.h.map(()=>''));
+      if(c0+j>=g.h.length){if(!o.cols||g.h.length>=8)return;addCol()}
+      g.d[r0+i][c0+j]=v.trim()}));
+    g.draw();cb()};
+  g.draw();return g;
+}
+
+/* ---------- regresión por mínimos cuadrados (simple y múltiple) ---------- */
+const tr=A=>A[0].map((_,j)=>A.map(r=>r[j])),mm=(A,B)=>A.map(r=>B[0].map((_,j)=>r.reduce((s,v,k)=>s+v*B[k][j],0)));
+function inv(A){const n=A.length,M=A.map((r,i)=>[...r,...A.map((_,j)=>+(i==j))]);
+  for(let i=0;i<n;i++){let p=i;for(let r=i+1;r<n;r++)if(Math.abs(M[r][i])>Math.abs(M[p][i]))p=r;
+    if(Math.abs(M[p][i])<1e-10)return null;[M[i],M[p]]=[M[p],M[i]];const d=M[i][i];M[i]=M[i].map(v=>v/d);
+    for(let r=0;r<n;r++)if(r!=i){const q=M[r][i];M[r]=M[r].map((v,c)=>v-q*M[i][c])}}
+  return M.map(r=>r.slice(n))}
+function ols(ys,Xs){
+  const n=ys.length,k=Xs[0].length,X=Xs.map(r=>[1,...r]),Xt=tr(X),iv=inv(mm(Xt,X));
+  if(!iv)return null;
+  const b=mm(iv,mm(Xt,ys.map(v=>[v]))).map(r=>r[0]),yh=X.map(r=>r.reduce((s,x,j)=>s+x*b[j],0)),ym=mean(ys);
+  const sse=ys.reduce((s,v,i)=>s+(v-yh[i])**2,0),sst=ys.reduce((s,v)=>s+(v-ym)**2,0),ssr=sst-sse,dfe=n-k-1,s2=sse/dfe;
+  const se=b.map((_,j)=>Math.sqrt(s2*iv[j][j])),t=b.map((v,j)=>v/se[j]),p=t.map(v=>2*(1-T.cdf(Math.abs(v),dfe)));
+  const R2=ssr/sst,F=(ssr/k)/s2;
+  return{n,k,b,se,t,p,yh,res:ys.map((v,i)=>v-yh[i]),R2,aR:1-(1-R2)*(n-1)/dfe,F,pF:1-FD.cdf(F,k,dfe),dfe,s:Math.sqrt(s2),sse,ssr,sst};
+}
+const cleanRows=(g,cols)=>g.d.map(r=>cols.map(c=>num(r[c]))).filter(r=>r.every(isFinite));
+const coefTable=(nm,m)=>`<div class="ot sc"><table class="tb ro"><tr><th>Término</th><th>Coeficiente</th><th>Error est.</th><th>t</th><th>Valor-p</th></tr>${nm.map((x,j)=>`<tr><td>${x}</td><td>${f(m.b[j])}</td><td>${f(m.se[j])}</td><td>${f(m.t[j],3)}</td><td>${pv(m.p[j])}</td></tr>`).join('')}</table></div>`;
+
+/* ---------- 1 · Tamaño de muestra ---------- */
+function runN(){
+  const m=$('#n_t').value=='m',c=N('n_c'),E=N('n_e'),s=N('n_s'),Np=N('n_N');
+  $('#n_cv').textContent=c;$('#n_sl').textContent=m?'Desviación σ':'Proporción p';
+  if(!(E>0)||!(s>0)||(!m&&s>=1))return msg(0,m?'Escribe un error E y una σ mayores que 0.':'Escribe E > 0 y una proporción p entre 0 y 1 (usa 0.5 si no la conoces).');
+  const z=jStat.normal.inv(1-(1-c/100)/2,0,1),fn=e=>m?(z*s/e)**2:z*z*s*(1-s)/(e*e);
+  const fin=n=>Np>0?n/(1+(n-1)/Np):n,n0=fn(E),n=Math.ceil(fin(n0));
+  $('#o0').innerHTML=cards([['z crítico',f(z,4)],['n sin redondear',f(fin(n0),3)],['n necesario',n]])+
+   `<div class="ot"><pre>${m?`n = (z·σ / E)² = (${f(z)}·${s} / ${E})² = ${f(n0,3)}`:`n = z²·p(1−p) / E² = ${f(z)}²·${s}·${f(1-s)} / ${E}² = ${f(n0,3)}`}${Np>0?`\nCorrección por población finita (N = ${Np}):  n = n₀ / (1 + (n₀−1)/N) = ${f(fin(n0),3)}`:''}\nSe redondea hacia arriba:  n = ${n}</pre></div>`;
+  const es=[];for(let i=1;i<=60;i++)es.push(E*(.3+2.2*i/60));
+  plot('g0a',[{x:es,y:es.map(e=>Math.ceil(fin(fn(e)))),mode:'lines',line:{color:AC(),width:3},hovertemplate:'E = %{x:.3f}<br>n = %{y}<extra></extra>'},{x:[E],y:[n],mode:'markers',marker:{size:14,color:'#3d2763'},hovertemplate:'Tu caso: n = %{y}<extra></extra>'}],'Tamaño de muestra según el error','Error máximo E','n');
+}
+
+/* ---------- 2 · t de Student ---------- */
+function runT(){
+  const ty=$('#t_ty').value,A=L($('#t_a').value),B=L($('#t_b').value),mu0=N('t_mu')||0,al=N('t_al'),co=$('#t_co').value;
+  $('#t_bw').style.display=ty=='una'?'none':'';
+  if(!(al>0&&al<1))return msg(1,'α debe estar entre 0 y 1 (por ejemplo 0.05).');
+  let est,se,df,sym;
+  if(ty=='dos'){if(A.length<2||B.length<2)return msg(1,'Cada grupo necesita al menos 2 datos.');
+    const v1=vr(A)/A.length,v2=vr(B)/B.length;se=Math.sqrt(v1+v2);df=(v1+v2)**2/(v1**2/(A.length-1)+v2**2/(B.length-1));est=mean(A)-mean(B);sym='μ₁ − μ₂'}
+  else{let D=A;if(ty=='par'){if(A.length!=B.length)return msg(1,'En datos pareados A y B deben tener la misma cantidad de datos.');D=A.map((x,i)=>x-B[i])}
+    if(D.length<2)return msg(1,'Se necesitan al menos 2 datos.');est=mean(D);se=Math.sqrt(vr(D)/D.length);df=D.length-1;sym=ty=='par'?'μd':'μ'}
+  if(!(se>0))return msg(1,'Los datos no varían, así que no se puede calcular t.');
+  const t=(est-mu0)/se,p=co=='bi'?2*(1-T.cdf(Math.abs(t),df)):co=='der'?1-T.cdf(t,df):T.cdf(t,df);
+  const cr=co=='bi'?T.inv(1-al/2,df):co=='der'?T.inv(1-al,df):T.inv(al,df),ic=T.inv(1-al/2,df)*se,rej=p<=al;
+  const h0=co=='bi'?`${sym} = ${mu0}`:co=='der'?`${sym} ≤ ${mu0}`:`${sym} ≥ ${mu0}`,ha=co=='bi'?`${sym} ≠ ${mu0}`:co=='der'?`${sym} > ${mu0}`:`${sym} < ${mu0}`;
+  $('#o1').innerHTML=cards([['t',f(t,4)],['gl',f(df,2)],['Valor-p',pv(p)],['t crítico',(co=='bi'?'±':'')+f(Math.abs(cr),4).replace(/^/,co=='izq'?'−':'')],['Estimador',f(est)],[`IC ${f((1-al)*100,2)}%`,`${f(est-ic,3)} a ${f(est+ic,3)}`]])+
+   `<div class="ot"><pre>H₀: ${h0}     Hₐ: ${ha}\nError estándar = ${f(se)}\nt = (${f(est)} − ${mu0}) / ${f(se)} = ${f(t)}\nRechazar H₀ si valor-p ≤ α  →  ${pv(p)} ${rej?'≤':'>'} ${al}</pre></div><span class="dec">${rej?'Se rechaza H₀':'No se rechaza H₀'}</span>`;
+  const lim=Math.max(4.5,Math.abs(t)+1),a=Math.min(Math.abs(cr),lim),pdf=x=>T.pdf(x,df),sh=co=='der'?[seg(a,lim,pdf)]:co=='izq'?[seg(-lim,-a,pdf)]:[seg(a,lim,pdf),seg(-lim,-a,pdf)];
+  plot('g1a',[...sh,curve(-lim,lim,pdf),vline(t,pdf(0),'#3d2763')],`Distribución t (gl = ${f(df,2)}): zona de rechazo y tu t = ${f(t,3)}`,'t','densidad');
+}
+
+/* ---------- 3 · ANOVA ---------- */
+const rows=(cols)=>{const m=Math.max(...cols.map(c=>c.length));return Array.from({length:m},(_,i)=>cols.map(c=>c[i]??''))};
+const gA=Grid($('#gridA'),['Grupo 1','Grupo 2','Grupo 3'],rows([[23,25,21,27,24,26],[30,28,33,29,31,32],[22,24,20,23,25,21]]),{cols:1,min:2,name:i=>'Grupo '+(i+1)},()=>runA());
+function runA(){
+  const al=N('a_al'),gs=[];gA.h.forEach((nm,c)=>{const v=gA.d.map(r=>num(r[c])).filter(isFinite);if(v.length)gs.push({n:nm||'Grupo '+(c+1),v})});
+  if(!(al>0&&al<1))return msg(2,'α debe estar entre 0 y 1.');if(gs.length<2)return msg(2,'Escribe datos en al menos 2 grupos.');
+  const k=gs.length,ns=gs.map(g=>g.v.length),nT=ns.reduce((a,b)=>a+b),all=gs.flatMap(g=>g.v),gm=mean(all),ms=gs.map(g=>mean(g.v));
+  if(nT<=k)return msg(2,'Faltan datos: se necesita más de un dato por grupo en total.');
+  const sctr=ns.reduce((s,n,i)=>s+n*(ms[i]-gm)**2,0),sce=gs.reduce((s,g,i)=>s+g.v.reduce((q,x)=>q+(x-ms[i])**2,0),0),g1=k-1,g2=nT-k;
+  if(sce==0)return msg(2,'Dentro de cada grupo todos los datos son iguales: F no se puede calcular.');
+  const cmtr=sctr/g1,cme=sce/g2,F=cmtr/cme,p=1-FD.cdf(F,g1,g2),fc=FD.inv(1-al,g1,g2),rej=p<=al,tc=T.inv(1-al/2,g2);
+  let lsd='';for(let i=0;i<k;i++)for(let j=i+1;j<k;j++){const d=Math.abs(ms[i]-ms[j]),l=tc*Math.sqrt(cme*(1/ns[i]+1/ns[j]));lsd+=`<tr><td>${gs[i].n} vs ${gs[j].n}</td><td>${f(d)}</td><td>${f(l)}</td><td>${d>=l?'Medias distintas':'Medias iguales'}</td></tr>`}
+  $('#o2').innerHTML=cards([['F',f(F)],['Valor-p',pv(p)],['F crítico',f(fc)],['Media general',f(gm)]])+
+   `<div class="ot sc"><table class="tb ro"><tr><th>Fuente</th><th>SC</th><th>gl</th><th>CM</th><th>F</th><th>Valor-p</th></tr><tr><td>Tratamientos</td><td>${f(sctr)}</td><td>${g1}</td><td>${f(cmtr)}</td><td>${f(F)}</td><td>${pv(p)}</td></tr><tr><td>Error</td><td>${f(sce)}</td><td>${g2}</td><td>${f(cme)}</td><td></td><td></td></tr><tr><td>Total</td><td>${f(sctr+sce)}</td><td>${nT-1}</td><td></td><td></td><td></td></tr></table></div>
+   <span class="dec">${rej?'Se rechaza H₀: al menos una media es distinta':'No se rechaza H₀: no hay evidencia de medias distintas'}</span>
+   <div class="ot sc"><b>LSD de Fisher</b> (t = ${f(tc)}, gl = ${g2})<table class="tb ro"><tr><th>Pareja</th><th>|x̄ᵢ − x̄ⱼ|</th><th>LSD</th><th>Decisión</th></tr>${lsd}</table></div>`;
+  const xm=Math.max(fc*2.2,F*1.2,5),pdf=x=>FD.pdf(x,g1,g2);
+  plot('g2a',[seg(fc,xm,pdf),curve(.05,xm,pdf),vline(F,Math.max(...[.05,.2,.5,1,2].map(pdf).filter(isFinite)),'#3d2763')],`Distribución F (gl = ${g1}, ${g2}): F = ${f(F,3)}`,'F','densidad');
+  const tr2=[];gs.forEach((g,i)=>{tr2.push({x:g.v.map((_,j)=>i+1+((j*37)%11-5)/40),y:g.v,mode:'markers',marker:{size:10,color:AC(),opacity:.75},name:g.n,hovertemplate:g.n+': %{y}<extra></extra>'},{x:[i+.7,i+1.3],y:[ms[i],ms[i]],mode:'lines',line:{color:'#3d2763',width:3},hovertemplate:'Media: '+f(ms[i])+'<extra></extra>'})});
+  plot('g2b',tr2,'Datos y media de cada grupo','',' valor',{xaxis:{tickvals:gs.map((_,i)=>i+1),ticktext:gs.map(g=>g.n),gridcolor:'#ece3fb',range:[.4,k+.6]}});
+}
+
+/* ---------- 4 · Regresión simple ---------- */
+const gR=Grid($('#gridR'),['X','Y'],[1,2,3,4,5,6,7,8].map((x,i)=>[x,[2.1,3.9,6.2,7.8,10.1,12.2,13.8,16.1][i]]),{cols:0,min:2},()=>runR());
+function runR(){
+  const d=cleanRows(gR,[0,1]);if(d.length<3)return msg(3,'Se necesitan al menos 3 pares (X, Y) numéricos.');
+  const xs=d.map(r=>r[0]),ys=d.map(r=>r[1]);if(vr(xs)==0)return msg(3,'Todos los valores de X son iguales.');
+  const m=ols(ys,xs.map(x=>[x]));if(!m)return msg(3,'No se pudo ajustar la recta con estos datos.');
+  const r=Math.sign(m.b[1])*Math.sqrt(m.R2),x0=N('r_x'),yh0=m.b[0]+m.b[1]*x0;
+  $('#o3').innerHTML=cards([['Pendiente b₁',f(m.b[1])],['Intercepto b₀',f(m.b[0])],['r',f(r)],['R²',f(m.R2)],['Valor-p pendiente',pv(m.p[1])],isFinite(yh0)?[`ŷ en x = ${x0}`,f(yh0)]:['ŷ','—']])+
+   `<div class="ot"><pre>ŷ = ${f(m.b[0])} ${m.b[1]<0?'−':'+'} ${f(Math.abs(m.b[1]))}·x\nError estándar de la estimación s = ${f(m.s)}     n = ${m.n}     gl = ${m.dfe}\nPrueba de H₀: β₁ = 0  →  t = ${f(m.t[1],3)},  valor-p = ${pv(m.p[1])}</pre></div>`;
+  const lo=Math.min(...xs),hi=Math.max(...xs),pad=(hi-lo)*.1||1,xl=[lo-pad,hi+pad];
+  plot('g3a',[{x:xs,y:ys,mode:'markers',marker:{size:11,color:AC(),opacity:.85},hovertemplate:'x = %{x}<br>y = %{y}<extra></extra>'},{x:xl,y:xl.map(x=>m.b[0]+m.b[1]*x),mode:'lines',line:{color:'#3d2763',width:3},hoverinfo:'skip'}].concat(isFinite(yh0)?[{x:[x0],y:[yh0],mode:'markers',marker:{size:14,symbol:'diamond',color:'#ec6fb0',line:{color:'#fff',width:2}},hovertemplate:'Predicción: %{y:.3f}<extra></extra>'}]:[]),`Dispersión y recta de regresión (R² = ${f(m.R2,3)})`,gR.h[0],gR.h[1]);
+  plot('g3b',[{x:xs,y:m.res,mode:'markers',marker:{size:10,color:'#ec6fb0'},hovertemplate:'x = %{x}<br>residuo = %{y:.3f}<extra></extra>'}],'Residuos','x','residuo',{shapes:[{type:'line',xref:'paper',x0:0,x1:1,y0:0,y1:0,line:{color:'#3d2763',dash:'dash'}}]});
+}
+
+/* ---------- 5 · Regresión múltiple (extra) ---------- */
+const gM=Grid($('#gridM'),['Y','X1','X2'],[[5.1,1,2],[5.9,2,1],[9.2,3,4],[9.8,4,3],[13.1,5,6],[13.2,6,5],[17,7,8],[17.1,8,7],[20.4,9,9]],{cols:1,min:3,name:i=>'X'+i},()=>runM());
+function runM(){
+  const k=gM.h.length-1,d=cleanRows(gM,gM.h.map((_,i)=>i));
+  if(d.length<k+2)return msg(4,`Con ${k} variable(s) X necesitas al menos ${k+2} filas completas.`);
+  const m=ols(d.map(r=>r[0]),d.map(r=>r.slice(1)));if(!m)return msg(4,'Las variables X son dependientes entre sí (multicolinealidad perfecta): quita o cambia una columna.');
+  const nm=['Intercepto',...gM.h.slice(1)];
+  $('#o4').innerHTML=cards([['R²',f(m.R2)],['R² ajustado',f(m.aR)],['F',f(m.F,3)],['Valor-p (F)',pv(m.pF)],['s',f(m.s)],['n',m.n]])+coefTable(nm,m)+
+   `<div class="ot"><pre>ŷ = ${m.b.map((b,j)=>(j?(b<0?' − ':' + '):'')+f(j?Math.abs(b):b,3)+(j?'·'+nm[j]:'')).join('')}\nPrueba global: F = ${f(m.F,3)} con gl = (${k}, ${m.dfe}),  valor-p = ${pv(m.pF)}</pre></div>`;
+  const ys=d.map(r=>r[0]),lo=Math.min(...ys,...m.yh),hi=Math.max(...ys,...m.yh);
+  plot('g4a',[{x:[lo,hi],y:[lo,hi],mode:'lines',line:{color:'#3d2763',dash:'dash'},hoverinfo:'skip'},{x:m.yh,y:ys,mode:'markers',marker:{size:11,color:AC(),opacity:.85},hovertemplate:'predicho %{x:.3f}<br>real %{y}<extra></extra>'}],'Valores reales contra predichos','Predicho','Real');
+  plot('g4b',[{x:m.yh,y:m.res,mode:'markers',marker:{size:10,color:'#ec6fb0'},hovertemplate:'predicho %{x:.3f}<br>residuo %{y:.3f}<extra></extra>'}],'Residuos contra predichos','Predicho','residuo',{shapes:[{type:'line',xref:'paper',x0:0,x1:1,y0:0,y1:0,line:{color:'#3d2763',dash:'dash'}}]});
+}
+
+/* ---------- menú (escalera) ---------- */
+const M=[['Tamaño de muestra','Calcula n para estimar una media o una proporción. Mueve la confianza y el error y la gráfica cambia al instante.','#8b5cf6',runN],
+ ['t de Student','Prueba de una media, dos medias o datos pareados. Escribe o pega tus datos y verás la curva con la zona de rechazo.','#ec6fb0',runT],
+ ['ANOVA','ANOVA de un solo factor con LSD de Fisher. Edita la tabla (o pega desde Excel) y todo se recalcula en vivo.','#7c8cf5',runA],
+ ['Regresión simple','Recta de mínimos cuadrados con dispersión, residuos, R² y predicción. Pega tus pares X, Y.','#c05ad8',runR],
+ ['Regresión múltiple','Extra: varias variables X, coeficientes con su valor-p, R² ajustado y gráficas de ajuste.','#e879a8',runM]];
+let cur=0;
+M.forEach((m,i)=>{const b=document.createElement('button');b.className='rung';b.textContent=m[0];b.onclick=()=>go(i);$('#lad').append(b)});
+function go(i){
+  cur=i;document.documentElement.style.setProperty('--ac',M[i][2]);
+  document.querySelectorAll('.rung').forEach((b,k)=>b.classList.toggle('on',k==i));
+  document.querySelectorAll('.mp').forEach((s,k)=>s.classList.toggle('on',k==i));
+  $('#mod').textContent='Calculadora';$('#ttl').textContent=M[i][0];$('#sub').textContent=M[i][1];
+  const t=$('#top');t.style.animation='none';void t.offsetWidth;t.style.animation='';
+  setTimeout(M[i][3],30);
+}
+['n_t','n_c','n_e','n_s','n_N'].forEach(id=>$('#'+id).addEventListener('input',runN));
+['t_ty','t_mu','t_al','t_co','t_a','t_b'].forEach(id=>$('#'+id).addEventListener('input',runT));
+$('#a_al').addEventListener('input',runA);$('#r_x').addEventListener('input',runR);
+['#n_t'].forEach(s=>$(s).addEventListener('change',()=>{$('#n_s').value=$('#n_t').value=='m'?10:.5}));
+['#dots'].forEach(s=>['#f4b6c8','#f6c177','#b9e3a0','#8fd3f4','#a9b8f5','#c9a4f0','#f59bd0'].forEach((c,i)=>{const e=document.createElement('i');e.style.cssText=`background:${c};animation-delay:${i*.15}s`;$(s).append(e)}));
+for(let k=0;k<8;k++){const h=document.createElement('span');h.style.cssText=`left:${Math.random()*96}%;transform:scale(${.6+Math.random()});animation-duration:${14+Math.random()*14}s;animation-delay:-${Math.random()*20}s`;$('#hs').append(h)}
+go(0);
+</script>{% endraw %}
+</body>
+</html>
