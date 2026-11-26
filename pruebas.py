@@ -252,7 +252,7 @@ def ruta_wilcoxon():
     j = request.json
     a, b = np.array(lista(j['datos1'])), np.array(lista(j['datos2']))
     alpha, cola = float(j['alpha']), j['cola']
-    divisor = int(j.get('divisor', 24))
+    divisor = 24  # σT con ÷24 y media n(n+1)/4 equivale a tus apuntes (suma de rangos con signo y ÷6)
     d = a - b
     d = d[d != 0]
     n = len(d)

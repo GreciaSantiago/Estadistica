@@ -101,7 +101,7 @@ function armar() {
     <option value="derecha">Derecha (Ha: &gt;)</option>
     <option value="bilateral">Bilateral (Ha: ≠)</option></select></div>`;
   if (t.div) h += `<div><div class="lbl">Divisor de σT</div><select class="in" id="f-divisor">
-    <option value="24">24 (fórmula estándar)</option><option value="6">6 (la de tus apuntes)</option></select></div>`;
+    <option value="24">σT con 24 (estándar)</option><option value="6">Como mis apuntes (÷6, da la misma z)</option></select></div>`;
   $('campos').innerHTML = h;
   if (colaSug && $('f-cola')) $('f-cola').value = colaSug;
   $('out').style.display = 'none';

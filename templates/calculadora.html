@@ -76,29 +76,35 @@ input[type=range]{padding:0;height:34px;accent-color:var(--ac);background:none}
   <div id="top" class="in"><span class="mod" id="mod"></span><h1 id="ttl"></h1><p class="sub" id="sub"></p></div>
 
   <section class="mp" id="p0"><div class="card in"><div class="f">
+    <label><span class="lab">Ejemplo de tus actividades</span><select id="n_ej"><option value="">— Datos propios —</option><option value="0">Auditor, error 2%</option><option value="1">Confianza 90%, error 8%</option><option value="2">Ingreso, N = 10,000</option><option value="3">Error de muestreo, n = 300</option><option value="4">Mujeres casadas, N = 5,000</option></select></label>
+    <label><span class="lab">Calcular</span><select id="n_m"><option value="n">Tamaño de muestra n</option><option value="e">Error de muestreo (dado n)</option></select></label>
     <label>Tipo<select id="n_t"><option value="m">Media</option><option value="p">Proporción</option></select></label>
     <label><span class="lab">Confianza: <b id="n_cv">95</b>%</span><input id="n_c" type="range" min="80" max="99.9" step=".1" value="95"></label>
-    <label><span class="lab">Error máximo (E)</span><input id="n_e" value="2"></label>
+    <label><span class="lab" id="n_el">Error máximo E</span><input id="n_e" value="2"></label>
     <label><span class="lab" id="n_sl">Desviación σ</span><input id="n_s" value="10"></label>
     <label><span class="lab">Población N (opcional)</span><input id="n_N" placeholder="infinita"></label></div></div>
     <div class="out" id="o0"></div><div class="vz"><div class="gp" id="g0a"></div></div></section>
 
   <section class="mp" id="p1"><div class="card in"><div class="f">
+    <label><span class="lab">Ejemplo de tus actividades</span><select id="t_ej"><option value="">— Datos propios —</option><option value="0">Lubricante (con datos)</option><option value="1">Tiempo en la prueba (resumen)</option><option value="2">Aspiradoras (resumen)</option></select></label>
+    <label><span class="lab">Entrada</span><select id="t_in"><option value="dat">Datos</option><option value="res">Resumen (n, x̄, s)</option></select></label>
     <label><span class="lab">Prueba</span><select id="t_ty"><option value="una">Una media</option><option value="dos">Dos medias independientes</option><option value="par">Datos pareados</option></select></label>
     <label><span class="lab">Valor de H₀</span><input id="t_mu" value="0"></label>
     <label><span class="lab">α</span><input id="t_al" value="0.05"></label>
     <label><span class="lab">Cola</span><select id="t_co"><option value="bi">Bilateral</option><option value="der">Derecha</option><option value="izq">Izquierda</option></select></label></div>
-    <div class="f" style="margin-top:14px"><label><span class="lab">Datos A (pega de Excel o separa con comas)</span><textarea id="t_a">12.1, 11.4, 13.2, 12.8, 10.9, 12.5, 13.0, 11.8</textarea></label>
-    <label id="t_bw" style="display:none"><span class="lab">Datos B</span><textarea id="t_b">10.2, 11.1, 10.8, 12.0, 9.9, 11.5, 10.7, 11.0</textarea></label></div></div>
+    <div class="f" id="t_dat" style="margin-top:14px"><label><span class="lab">Datos A (pega de Excel o separa con comas)</span><textarea id="t_a">12.1, 11.4, 13.2, 12.8, 10.9, 12.5, 13.0, 11.8</textarea></label>
+    <label id="t_bw" style="display:none"><span class="lab">Datos B</span><textarea id="t_b">10.2, 11.1, 10.8, 12.0, 9.9, 11.5, 10.7, 11.0</textarea></label></div>
+    <div class="f" id="t_sum" style="margin-top:14px;display:none"><label><span class="lab">n</span><input id="t_n1" value="20"></label><label><span class="lab">x̄ (media)</span><input id="t_m1" value="33.1"></label><label><span class="lab">s (desv. estándar)</span><input id="t_s1" value="4.3"></label>
+    <label class="tb2"><span class="lab">n₂</span><input id="t_n2" value="25"></label><label class="tb2"><span class="lab">x̄₂</span><input id="t_m2" value="30"></label><label class="tb2"><span class="lab">s₂</span><input id="t_s2" value="5"></label></div></div>
     <div class="out" id="o1"></div><div class="vz"><div class="gp" id="g1a"></div></div></section>
 
-  <section class="mp" id="p2"><div class="card in"><div class="f"><label><span class="lab">α</span><input id="a_al" value="0.05"></label></div>
+  <section class="mp" id="p2"><div class="card in"><div class="f"><label><span class="lab">Ejemplo de tus actividades</span><select id="a_ej"><option value="">— Datos propios —</option><option value="0">Tabletas (α = 0.05)</option><option value="1">Concreto (α = 0.04)</option><option value="2">Tratamientos A, B, C</option><option value="3">Máquinas (4 grupos)</option></select></label><label><span class="lab">α</span><input id="a_al" value="0.05"></label></div>
     <div id="gridA"></div></div><div class="out" id="o2"></div>
     <div class="vz"><div class="gp" id="g2a"></div></div><div class="vz"><div class="gp" id="g2b"></div></div></section>
 
-  <section class="mp" id="p3"><div class="card in"><div class="f"><label><span class="lab">Predecir ŷ cuando x =</span><input id="r_x" value="9"></label></div>
+  <section class="mp" id="p3"><div class="card in"><div class="f"><label><span class="lab">Ejemplo de tus actividades</span><select id="r_ej"><option value="">— Datos propios —</option><option value="0">Botes inflables (4.1)</option><option value="1">Estatura y peso de nadadoras</option><option value="2">Ozono y población (4.3)</option><option value="3">Restaurante Cuatro Estaciones</option><option value="4">Empresas hindúes (ROE y P/G)</option></select></label><label><span class="lab">Predecir ŷ cuando x = (varios, con comas)</span><input id="r_x" value="9"></label></div>
     <div id="gridR"></div></div><div class="out" id="o3"></div>
-    <div class="vz"><div class="gp" id="g3a"></div></div><div class="vz"><div class="gp" id="g3b"></div></div></section>
+    <div class="vz"><div class="gp" id="g3a"></div></div><div class="vz"><div class="gp" id="g3b"></div></div><div class="vz"><div class="gp" id="g3c"></div></div><div class="vz"><div class="gp" id="g3d"></div></div><div class="vz"><div class="gp" id="g3e"></div></div></section>
 
   <section class="mp" id="p4"><div class="card in"><div id="gridM"></div></div><div class="out" id="o4"></div>
     <div class="vz"><div class="gp" id="g4a"></div></div><div class="vz"><div class="gp" id="g4b"></div></div></section>
@@ -169,11 +175,20 @@ const coefTable=(nm,m)=>`<div class="ot sc"><table class="tb ro"><tr><th>Términ
 
 /* ---------- 1 · Tamaño de muestra ---------- */
 function runN(){
-  const m=$('#n_t').value=='m',c=N('n_c'),E=N('n_e'),s=N('n_s'),Np=N('n_N');
-  $('#n_cv').textContent=c;$('#n_sl').textContent=m?'Desviación σ':'Proporción p';
-  if(!(E>0)||!(s>0)||(!m&&s>=1))return msg(0,m?'Escribe un error E y una σ mayores que 0.':'Escribe E > 0 y una proporción p entre 0 y 1 (usa 0.5 si no la conoces).');
-  const z=jStat.normal.inv(1-(1-c/100)/2,0,1),fn=e=>m?(z*s/e)**2:z*z*s*(1-s)/(e*e);
-  const fin=n=>Np>0?n/(1+(n-1)/Np):n,n0=fn(E),n=Math.ceil(fin(n0));
+  const m=$('#n_t').value=='m',er=$('#n_m').value=='e',c=N('n_c');let E=N('n_e'),s=N('n_s'),Np=N('n_N');
+  $('#n_cv').textContent=c;$('#n_sl').textContent=m?'Desviación σ':'Proporción p (0.5 o 50%)';
+  $('#n_el').textContent=er?'Tamaño de muestra n':m?'Error máximo E':'Error máximo E (0.02 o 2%)';
+  if(!m&&s>1)s/=100;if(!m&&!er&&E>=1)E/=100;
+  if(!(E>0)||!(s>0)||(!m&&s>=1))return msg(0,m?'Escribe '+(er?'n':'E')+' y σ mayores que 0.':'Escribe '+(er?'n':'E')+' y una proporción p entre 0 y 1 (usa 0.5 si no la conoces).');
+  const z=jStat.normal.inv(1-(1-c/100)/2,0,1),sd=m?s:Math.sqrt(s*(1-s)),fp=n=>Np>0?Math.sqrt((Np-n)/(Np-1)):1;
+  if(er){
+    if(Np>0&&E>=Np)return msg(0,'n debe ser menor que la población N.');
+    const e=z*sd/Math.sqrt(E)*fp(E);
+    $('#o0').innerHTML=cards([['z crítico',f(z,4)],['Error de muestreo',f(e,5)],['Error en %',m?'—':f(e*100,3)+'%']])+`<div class="ot"><pre>E = z·${m?'σ':'√(p(1−p))'} / √n${Np>0?' · √((N−n)/(N−1))':''} = ${f(z)}·${f(sd,4)} / √${E}${Np>0?` · √((${Np}−${E})/(${Np}−1))`:''} = ${f(e,5)}</pre></div>`;
+    const ns=[];for(let i=1;i<=60;i++){const n=Math.max(2,E*(.3+2.2*i/60));if(!(Np>0)||n<Np)ns.push(n)}
+    plot('g0a',[{x:ns,y:ns.map(n=>z*sd/Math.sqrt(n)*fp(n)),mode:'lines',line:{color:AC(),width:3},hovertemplate:'n = %{x:.0f}<br>E = %{y:.4f}<extra></extra>'},{x:[E],y:[e],mode:'markers',marker:{size:14,color:'#3d2763'},hovertemplate:'Tu caso: E = %{y:.4f}<extra></extra>'}],'Error de muestreo según n','n','Error E');return;
+  }
+  const fn=e=>m?(z*s/e)**2:z*z*s*(1-s)/(e*e),fin=n=>Np>0?n/(1+(n-1)/Np):n,n0=fn(E),n=Math.ceil(fin(n0));
   $('#o0').innerHTML=cards([['z crítico',f(z,4)],['n sin redondear',f(fin(n0),3)],['n necesario',n]])+
    `<div class="ot"><pre>${m?`n = (z·σ / E)² = (${f(z)}·${s} / ${E})² = ${f(n0,3)}`:`n = z²·p(1−p) / E² = ${f(z)}²·${s}·${f(1-s)} / ${E}² = ${f(n0,3)}`}${Np>0?`\nCorrección por población finita (N = ${Np}):  n = n₀ / (1 + (n₀−1)/N) = ${f(fin(n0),3)}`:''}\nSe redondea hacia arriba:  n = ${n}</pre></div>`;
   const es=[];for(let i=1;i<=60;i++)es.push(E*(.3+2.2*i/60));
@@ -183,10 +198,13 @@ function runN(){
 /* ---------- 2 · t de Student ---------- */
 function runT(){
   const ty=$('#t_ty').value,A=L($('#t_a').value),B=L($('#t_b').value),mu0=N('t_mu')||0,al=N('t_al'),co=$('#t_co').value;
-  $('#t_bw').style.display=ty=='una'?'none':'';
+  const res=$('#t_in').value=='res';$('#t_dat').style.display=res?'none':'';$('#t_sum').style.display=res?'':'none';$('#t_bw').style.display=(!res&&ty!='una')?'':'none';document.querySelectorAll('.tb2').forEach(e=>e.style.display=(res&&ty=='dos')?'':'none');
   if(!(al>0&&al<1))return msg(1,'α debe estar entre 0 y 1 (por ejemplo 0.05).');
   let est,se,df,sym;
-  if(ty=='dos'){if(A.length<2||B.length<2)return msg(1,'Cada grupo necesita al menos 2 datos.');
+  if(res){const n1=N('t_n1'),m1=N('t_m1'),s1=N('t_s1');if(!(n1>1&&s1>0&&isFinite(m1)))return msg(1,'Escribe n (mayor que 1), x̄ y s (mayor que 0).');
+    if(ty=='dos'){const n2=N('t_n2'),m2=N('t_m2'),s2=N('t_s2');if(!(n2>1&&s2>0&&isFinite(m2)))return msg(1,'Completa n₂, x̄₂ y s₂.');const v1=s1*s1/n1,v2=s2*s2/n2;se=Math.sqrt(v1+v2);df=(v1+v2)**2/(v1**2/(n1-1)+v2**2/(n2-1));est=m1-m2;sym='μ₁ − μ₂'}
+    else{est=m1;se=s1/Math.sqrt(n1);df=n1-1;sym=ty=='par'?'μd':'μ'}}
+  else if(ty=='dos'){if(A.length<2||B.length<2)return msg(1,'Cada grupo necesita al menos 2 datos.');
     const v1=vr(A)/A.length,v2=vr(B)/B.length;se=Math.sqrt(v1+v2);df=(v1+v2)**2/(v1**2/(A.length-1)+v2**2/(B.length-1));est=mean(A)-mean(B);sym='μ₁ − μ₂'}
   else{let D=A;if(ty=='par'){if(A.length!=B.length)return msg(1,'En datos pareados A y B deben tener la misma cantidad de datos.');D=A.map((x,i)=>x-B[i])}
     if(D.length<2)return msg(1,'Se necesitan al menos 2 datos.');est=mean(D);se=Math.sqrt(vr(D)/D.length);df=D.length-1;sym=ty=='par'?'μd':'μ'}
@@ -224,16 +242,37 @@ function runA(){
 
 /* ---------- 4 · Regresión simple ---------- */
 const gR=Grid($('#gridR'),['X','Y'],[1,2,3,4,5,6,7,8].map((x,i)=>[x,[2.1,3.9,6.2,7.8,10.1,12.2,13.8,16.1][i]]),{cols:0,min:2},()=>runR());
+const zl=(y,c)=>({type:'line',xref:'paper',x0:0,x1:1,y0:y,y1:y,line:{color:c||'#3d2763',dash:'dash',width:1}});
+const corr=(a,b)=>{const ma=mean(a),mb=mean(b);return a.reduce((s,x,i)=>s+(x-ma)*(b[i]-mb),0)/Math.sqrt(a.reduce((s,x)=>s+(x-ma)**2,0)*b.reduce((s,x)=>s+(x-mb)**2,0))};
 function runR(){
   const d=cleanRows(gR,[0,1]);if(d.length<3)return msg(3,'Se necesitan al menos 3 pares (X, Y) numéricos.');
-  const xs=d.map(r=>r[0]),ys=d.map(r=>r[1]);if(vr(xs)==0)return msg(3,'Todos los valores de X son iguales.');
+  const xs=d.map(r=>r[0]),ys=d.map(r=>r[1]),n=d.length;if(vr(xs)==0)return msg(3,'Todos los valores de X son iguales.');
   const m=ols(ys,xs.map(x=>[x]));if(!m)return msg(3,'No se pudo ajustar la recta con estos datos.');
-  const r=Math.sign(m.b[1])*Math.sqrt(m.R2),x0=N('r_x'),yh0=m.b[0]+m.b[1]*x0;
-  $('#o3').innerHTML=cards([['Pendiente b₁',f(m.b[1])],['Intercepto b₀',f(m.b[0])],['r',f(r)],['R²',f(m.R2)],['Valor-p pendiente',pv(m.p[1])],isFinite(yh0)?[`ŷ en x = ${x0}`,f(yh0)]:['ŷ','—']])+
-   `<div class="ot"><pre>ŷ = ${f(m.b[0])} ${m.b[1]<0?'−':'+'} ${f(Math.abs(m.b[1]))}·x\nError estándar de la estimación s = ${f(m.s)}     n = ${m.n}     gl = ${m.dfe}\nPrueba de H₀: β₁ = 0  →  t = ${f(m.t[1],3)},  valor-p = ${pv(m.p[1])}</pre></div>`;
-  const lo=Math.min(...xs),hi=Math.max(...xs),pad=(hi-lo)*.1||1,xl=[lo-pad,hi+pad];
-  plot('g3a',[{x:xs,y:ys,mode:'markers',marker:{size:11,color:AC(),opacity:.85},hovertemplate:'x = %{x}<br>y = %{y}<extra></extra>'},{x:xl,y:xl.map(x=>m.b[0]+m.b[1]*x),mode:'lines',line:{color:'#3d2763',width:3},hoverinfo:'skip'}].concat(isFinite(yh0)?[{x:[x0],y:[yh0],mode:'markers',marker:{size:14,symbol:'diamond',color:'#ec6fb0',line:{color:'#fff',width:2}},hovertemplate:'Predicción: %{y:.3f}<extra></extra>'}]:[]),`Dispersión y recta de regresión (R² = ${f(m.R2,3)})`,gR.h[0],gR.h[1]);
-  plot('g3b',[{x:xs,y:m.res,mode:'markers',marker:{size:10,color:'#ec6fb0'},hovertemplate:'x = %{x}<br>residuo = %{y:.3f}<extra></extra>'}],'Residuos','x','residuo',{shapes:[{type:'line',xref:'paper',x0:0,x1:1,y0:0,y1:0,line:{color:'#3d2763',dash:'dash'}}]});
+  const xn=gR.h[0]||'X',yn=gR.h[1]||'Y',xm=mean(xs),sxx=xs.reduce((s,x)=>s+(x-xm)**2,0),r=Math.sign(m.b[1])*Math.sqrt(m.R2);
+  const std=m.res.map((e,i)=>e/(m.s*Math.sqrt(1-(1/n+(xs[i]-xm)**2/sxx)))),x0s=L($('#r_x').value),pr=x0s.map(x=>[x,m.b[0]+m.b[1]*x]);
+  const so=[...std].sort((a,b)=>a-b),q=so.map((_,i)=>jStat.normal.inv((i+1-.375)/(n+.25),0,1)),rq=corr(q,so),rh=corr(m.res.map(Math.abs),m.yh),out=std.filter(v=>Math.abs(v)>2).length;
+  const bs=m.b[1]<0?'disminuye':'aumenta',ex=m.R2*100;
+  $('#o3').innerHTML=cards([['Pendiente b₁',f(m.b[1])],['Intercepto b₀',f(m.b[0])],['r',f(r)],['R²',f(m.R2)],['Valor-p (F)',pv(m.pF)],...pr.map(p=>[`ŷ (x = ${p[0]})`,f(p[1])])])+
+   `<div class="ot sc"><table class="tb ro"><tr><th>Fuente</th><th>SC</th><th>gl</th><th>CM</th><th>F</th><th>Valor-p</th></tr><tr><td>Regresión</td><td>${f(m.ssr)}</td><td>1</td><td>${f(m.ssr)}</td><td>${f(m.F)}</td><td>${pv(m.pF)}</td></tr><tr><td>Error</td><td>${f(m.sse)}</td><td>${m.dfe}</td><td>${f(m.sse/m.dfe)}</td><td></td><td></td></tr><tr><td>Total</td><td>${f(m.sst)}</td><td>${n-1}</td><td></td><td></td><td></td></tr></table></div>
+   <div class="ot"><pre>ŷ = ${f(m.b[0])} ${m.b[1]<0?'−':'+'} ${f(Math.abs(m.b[1]))}·x     (s = ${f(m.s)},  n = ${n})
+Pendiente: por cada unidad que aumenta ${xn}, ${yn} ${bs} en promedio ${f(Math.abs(m.b[1]))} unidades.
+Información explicada por la ecuación: R² = ${f(ex,2)}%.   Información que se pierde: 1 − R² = ${f(100-ex,2)}%.
+Prueba de H₀: β₁ = 0 →  t = ${f(m.t[1],3)},  F = ${f(m.F,3)},  valor-p = ${pv(m.pF)}</pre></div>
+   <div class="ot"><pre><b>Supuestos del error ε</b>
+1) Su media es cero:  E(ε) = 0
+2) Su varianza es constante para todo x:  Var(ε) = σ²  (homocedasticidad)
+3) Los errores son independientes entre sí
+4) Los errores siguen una distribución normal
+<b>Pistas con tus datos</b>  (confirma mirando las gráficas)
+• Normalidad: la correlación de la gráfica de probabilidad normal es ${f(rq,3)} → ${rq>=.95?'los puntos siguen bien la recta':'los puntos se apartan de la recta'}.
+• Varianza constante: correlación entre |residual| y ŷ = ${f(rh,2)} → ${Math.abs(rh)>.5?'el tamaño de los errores parece cambiar con ŷ':'no hay un patrón fuerte'}.
+• Residuales estandarizados fuera de ±2: ${out} dato(s)${out?' (posibles atípicos)':''}.</pre></div>`;
+  const lo=Math.min(...xs,...x0s),hi=Math.max(...xs,...x0s),pad=(hi-lo)*.08||1,xl=[lo-pad,hi+pad],pt=(xv,yv,c,nm)=>({x:xv,y:yv,mode:'markers',marker:{size:10,color:c},hovertemplate:nm+'<br>x = %{x}<br>y = %{y:.3f}<extra></extra>'});
+  plot('g3a',[pt(xs,ys,AC(),'dato'),{x:xl,y:xl.map(x=>m.b[0]+m.b[1]*x),mode:'lines',line:{color:'#3d2763',width:3},hoverinfo:'skip'},...pr.filter(p=>isFinite(p[1])).map(p=>({x:[p[0]],y:[p[1]],mode:'markers',marker:{size:14,symbol:'diamond',color:'#ec6fb0',line:{color:'#fff',width:2}},hovertemplate:'Predicción: %{y:.3f}<extra></extra>'}))],`Gráfica de los datos y recta ajustada (R² = ${f(m.R2,3)})`,xn,yn);
+  plot('g3b',[pt(xs,m.res,'#ec6fb0','residual')],`${xn} contra residuales (y − ŷ)`,xn,'y − ŷ',{shapes:[zl(0)]});
+  plot('g3c',[pt(m.yh,m.res,'#ec6fb0','residual')],'ŷ contra residuales (y − ŷ)','ŷ','y − ŷ',{shapes:[zl(0)]});
+  plot('g3d',[pt(xs,std,'#ec6fb0','estandarizado')],`${xn} contra residuales estandarizados`,xn,'residual estandarizado',{shapes:[zl(0),zl(2,'#c4283f'),zl(-2,'#c4283f')]});
+  plot('g3e',[{x:[q[0],q[n-1]],y:[q[0],q[n-1]],mode:'lines',line:{color:'#3d2763',dash:'dash'},hoverinfo:'skip'},pt(q,so,AC(),'residual')],'Gráfica de probabilidad normal','Cuantil normal esperado','Residual estandarizado ordenado');
 }
 
 /* ---------- 5 · Regresión múltiple (extra) ---------- */
@@ -266,13 +305,31 @@ function go(i){
   const t=$('#top');t.style.animation='none';void t.offsetWidth;t.style.animation='';
   setTimeout(M[i][3],30);
 }
-['n_t','n_c','n_e','n_s','n_N'].forEach(id=>$('#'+id).addEventListener('input',runN));
-['t_ty','t_mu','t_al','t_co','t_a','t_b'].forEach(id=>$('#'+id).addEventListener('input',runT));
+['n_t','n_m','n_c','n_e','n_s','n_N'].forEach(id=>$('#'+id).addEventListener('input',runN));
+['t_ty','t_in','t_n1','t_m1','t_s1','t_n2','t_m2','t_s2','t_mu','t_al','t_co','t_a','t_b'].forEach(id=>$('#'+id).addEventListener('input',runT));
 $('#a_al').addEventListener('input',runA);$('#r_x').addEventListener('input',runR);
+$('#r_x').value=$('#r_x').value;
 ['#n_t'].forEach(s=>$(s).addEventListener('change',()=>{$('#n_s').value=$('#n_t').value=='m'?10:.5}));
 ['#dots'].forEach(s=>['#f4b6c8','#f6c177','#b9e3a0','#8fd3f4','#a9b8f5','#c9a4f0','#f59bd0'].forEach((c,i)=>{const e=document.createElement('i');e.style.cssText=`background:${c};animation-delay:${i*.15}s`;$(s).append(e)}));
 for(let k=0;k<8;k++){const h=document.createElement('span');h.style.cssText=`left:${Math.random()*96}%;transform:scale(${.6+Math.random()});animation-duration:${14+Math.random()*14}s;animation-delay:-${Math.random()*20}s`;$('#hs').append(h)}
+const sv=(id,v)=>{$('#'+id).value=v};
+$('#n_ej').addEventListener('change',e=>{const P=[['p','n',95,2,5,''],['p','n',90,8,50,''],['m','n',95,5000,30000,10000],['p','e',95,300,36,8000],['p','n',95,3,50,5000]][e.target.value];if(!P)return;
+  ['n_t','n_m','n_c','n_e','n_s','n_N'].forEach((id,i)=>sv(id,P[i]));runN()});
+$('#t_ej').addEventListener('change',e=>{const P=[['dat','una','10','0.01','bi','10, 10.1, 10.4, 9.9, 10.9, 9.9, 10.3, 10.1, 10, 10.5',20,33.1,4.3],['res','una','35','0.05','bi','',20,33.1,4.3],['res','una','46','0.05','izq','',12,42,11.9]][e.target.value];if(!P)return;
+  ['t_in','t_ty','t_mu','t_al','t_co','t_a','t_n1','t_m1','t_s1'].forEach((id,i)=>sv(id,P[i]));runT()});
+$('#a_ej').addEventListener('change',e=>{const P=[['0.05',['Tableta A','Tableta B','Tableta C'],[[5.2,4.7,8.1,6.2,3],[9.1,7.1,8.2,6,9.1],[3.2,5.8,2.2,3.1,7.2]]],
+  ['0.04',['Agregado 1','Agregado 2','Agregado 3','Agregado 4','Agregado 5'],[[551,457,450,731,499,632],[595,580,508,583,633,517],[639,615,511,573,648,677],[417,449,517,438,415,555],[563,631,522,613,656,679]]],
+  ['0.05',['A','B','C'],[[32,30,30,26,32],[44,43,44,46,48],[33,36,35,36,40]]],
+  ['0.05',['Máquina 1','Máquina 2','Máquina 3','Máquina 4'],[[6.4,7.8,5.3,7.4,8.4,7.3],[8.7,7.4,9.4,10.1,9.2,9.8],[11.1,10.3,9.7,10.3,9.2,8.8],[9.9,12.8,12.1,10.8,11.3,11.5]]]][e.target.value];if(!P)return;
+  sv('a_al',P[0]);gA.h=P[1];gA.d=rows(P[2]);gA.draw();runA()});
+$('#r_ej').addEventListener('change',e=>{const P=[['Capacidad','Precio',[4,4,4,3,2.5,4,3,2,3],[1595,1399,1890,795,600,1995,1205,583,1048],'3'],['Estatura','Peso',[68,64,62,65,66],[132,108,102,115,128],'63'],
+  ['Población','Ozono',[.6,4.9,.2,.5,1.1,.1,1.1,2.3,.6,2.3],[126,135,124,128,130,128,126,128,128,129],'1.5, 2'],['Gastos en publicidad','Ingresos',[1,2,4,6,10,14,20],[19,32,44,40,52,53,54],'8'],
+  ['ROE','P/G',[6.43,13.49,14.04,20.67,22.74,46.23,28.9,54.01,28.02,27.04],[36.88,27.03,10.83,5.15,13.35,95.59,54.85,189.21,75.86,13.17],'30']][e.target.value];if(!P)return;
+  gR.h=[P[0],P[1]];gR.d=P[2].map((x,i)=>[x,P[3][i]]);sv('r_x',P[4]);gR.draw();runR()});
 go(0);
 </script>{% endraw %}
 </body>
 </html>
+
+
+
